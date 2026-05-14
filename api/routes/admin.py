@@ -207,3 +207,29 @@ async def update_inquiry_status(
         "message": f"Inquiry {inquiry_id} status updated to {status_update.status}",
         "inquiry": inquiry
     }
+
+@router.post("/init-db")
+async def initialize_database():
+    """
+    Initialize database tables and seed data.
+    Useful for Vercel deployment after connecting a new Postgres DB.
+    """
+    from database import engine
+    from seed_data import seed_database
+    from models.database import Base
+    import traceback
+    
+    try:
+        # Create tables
+        Base.metadata.create_all(bind=engine)
+        
+        # Seed data
+        seed_database()
+        
+        return {"status": "success", "message": "Database initialized and seeded successfully."}
+    except Exception as e:
+        error_details = traceback.format_exc()
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail=f"Database initialization failed: {str(e)}\n\nDetails: {error_details}"
+        )

@@ -848,8 +848,8 @@ Date: ${new Date(purchase.created_at).toLocaleString()}
                                 const inquiryDetails = `
 Inquiry ID: ${inquiry.id}
 User: ${inquiry.user ? `${inquiry.user.first_name} ${inquiry.user.last_name}` : 'N/A'}
-Email: ${inquiry.user?.email || inquiry.email || 'N/A'}
-Phone: ${inquiry.user?.phone || inquiry.phone || 'N/A'}
+Email: ${inquiry.user?.email || (inquiry as any).email || 'N/A'}
+Phone: ${inquiry.user?.phone || (inquiry as any).phone || 'N/A'}
 Vehicle: ${inquiry.vehicle ? `${inquiry.vehicle.year} ${inquiry.vehicle.make} ${inquiry.vehicle.model}` : 'General Inquiry'}
 Status: ${inquiry.status}
 Date: ${new Date(inquiry.created_at).toLocaleString()}

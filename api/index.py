@@ -1,20 +1,16 @@
+import sys
+import os
+sys.path.append(os.path.dirname(os.path.abspath(__file__)))
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from contextlib import asynccontextmanager
-from database import engine
-from models.database import Base
-from seed_data import seed_database
 
 # Initialize database and startup tasks
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     # Startup
     print("Application starting up...")
-    # Create all tables
-    Base.metadata.create_all(bind=engine)
-    print("✓ Database tables created")
-    # Seed sample data if needed
-    seed_database()
     yield
     # Shutdown
     print("Application shutting down...")

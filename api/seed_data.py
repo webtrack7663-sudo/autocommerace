@@ -2,14 +2,8 @@
 Seed script to populate database with sample automotive inventory
 """
 
-from sqlalchemy import create_engine
-from sqlalchemy.orm import sessionmaker
-from models.database import Base, Vehicle
-
-DATABASE_URL = "sqlite:///./cars4everybody.db"
-engine = create_engine(DATABASE_URL, connect_args={"check_same_thread": False})
-Base.metadata.create_all(bind=engine)
-SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
+from database import engine, SessionLocal
+from models.database import Vehicle
 
 SAMPLE_VEHICLES = [
     {
